@@ -1,0 +1,17 @@
+# Source material for the project write-ups. Kept locally, never published.
+# This folder holds the CV and an unpublished paper draft, so it must not be
+# committed to a public repo or it becomes downloadable from the live site.
+projects/
+
+# Old project card images. Thumbnails are currently off, so nothing on the page
+# references these. NOTE: they are already tracked by git, so this rule alone
+# does not remove them. To actually drop them from the repo, run:
+#   git rm --cached assets/img/projects/*.JPG
+# The files stay on disk either way.
+assets/img/projects/
+
+# Editor and OS noise
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
