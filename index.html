@@ -290,10 +290,19 @@
   function openReport(p) {
     const tags = (p.tags || []).map(esc).join(", ");
     // a blank line in the text starts a new paragraph
-    const block = (label, txt) => !txt ? "" : `
+    // pictures listed under a section sit below its text, side by side when there is room
+    const gallery = (imgs) => !(imgs && imgs.length) ? "" : `
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:12px;align-items:start;margin:6px 0 4px;">
+          ${imgs.map((im) => `<figure style="margin:0;">
+            <img src="${esc(im.src)}" alt="${esc(im.caption || "")}" loading="lazy" style="display:block;width:auto;height:auto;max-width:100%;max-height:420px;margin:0 auto;">
+            ${im.caption ? `<figcaption style="${META}line-height:1.45;margin-top:6px;">${esc(im.caption)}</figcaption>` : ""}
+          </figure>`).join("")}
+        </div>`;
+    const block = (label, txt, imgs) => !txt && !(imgs && imgs.length) ? "" : `
       <div style="margin-bottom:24px;">
         ${label ? `<div style="font-family:${MONO};font-size:0.72rem;letter-spacing:0.14em;text-transform:uppercase;color:${FAINT};margin-bottom:7px;">${esc(label)}</div>` : ""}
-        ${String(txt).split(/\n\s*\n/).map((para) => `<p style="${BODY}max-width:64ch;margin:0 0 10px;">${esc(para)}</p>`).join("")}
+        ${txt ? String(txt).split(/\n\s*\n/).map((para) => `<p style="${BODY}max-width:64ch;margin:0 0 10px;">${esc(para)}</p>`).join("") : ""}
+        ${gallery(imgs)}
       </div>`;
     overlay.innerHTML = `
       <div style="position:relative;width:100%;max-width:720px;height:max-content;background:#fff;">
@@ -302,7 +311,7 @@
         <div style="padding:clamp(24px,4vw,40px);">
           <h2 style="font-family:${HEAD};font-weight:600;font-size:clamp(1.4rem,3vw,1.8rem);line-height:1.2;letter-spacing:-0.01em;margin:0 0 8px;padding-right:40px;color:${INK};">${esc(p.title)}</h2>
           ${tags ? `<div style="${META}line-height:1.6;margin-bottom:28px;">${tags}</div>` : `<div style="height:20px;"></div>`}
-          ${(p.report || []).map((s) => block(s.label, s.text)).join("")}
+          ${(p.report || []).map((s) => block(s.label, s.text, s.images)).join("")}
         </div>
       </div>`;
     overlay.style.display = "flex";

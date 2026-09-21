@@ -147,14 +147,16 @@ that project's `Category:` line. The order here is the order the buttons appear.
 
 The order here is the order on the page.
 
-Each project shows **either** a link **or** a "Read more" pop-up:
+Each project can show a link, a "Read more" pop-up, or both:
 - Fill in `Link:` and `Link label:` and the card shows a link button.
-- Leave `Link:` empty and write some sections and the card shows a "Read more" pop-up.
+- Write some sections and the card shows a "Read more" pop-up.
 - Do neither and the card just shows the summary, with no button.
 
 **Sections are free-form.** Name them whatever suits the project and use as many or as few as
 you want. The **bold** line becomes the small heading in the pop-up, so keep the asterisks.
-Leave a blank line inside a section to start a new paragraph.
+Leave a blank line inside a section to start a new paragraph. To show pictures in a section,
+add one line per picture, like `![caption](assets/img/reports/yourfile.jpg)`, and they appear
+below that section's text in the pop-up.
 
 **Tags run broad to narrow**, from the subject or field down to the specific tool, so the first
 tag says what the project is about and the last says what it was built with.
@@ -169,7 +171,8 @@ without will pull the eye straight to it, so it is worth doing all or none.
 ### Segmentation of ARMS Plate Imagery
 - Tags: Computer Vision, Instance Segmentation, Benchmarking, Dataset Management, SAM
 - Category: Artificial Intelligence, Remote Sensing & GIS
-- Link: *(none, shows a report)*
+- Link: https://github.com/joshuaowm/arms-benchmark-thesis
+- Link label: View on GitHub
 
 **Summary**
 
@@ -228,7 +231,8 @@ oversight is still required. The paper is currently under review.
 ### Distributed Training: BigEarthNet
 - Tags: HPC, AWS EMR, Apache Spark, TensorFlow, Petastorm, Parquet
 - Category: Artificial Intelligence, Big Data & Programming, Remote Sensing & GIS
-- Link: *(none, shows a report)*
+- Link: https://github.com/joshuaowm/TensorFlowPyspark-for-BigEarthNet-Datasets
+- Link label: View on GitHub
 
 **Summary**
 
@@ -278,7 +282,8 @@ reliable multi-GPU training pipeline on a cloud cluster.
 ### Aircraft Detection with YOLOv8 and Faster R-CNN
 - Tags: Computer Vision, Object Detection, Satellite Imagery, YOLOv8, Faster R-CNN, PyTorch
 - Category: Artificial Intelligence, Remote Sensing & GIS
-- Link: *(none, shows a report)*
+- Link: https://github.com/joshuaowm/aircraft_detection
+- Link label: View on GitHub
 
 **Summary**
 
@@ -321,7 +326,8 @@ more suitable when large areas need to be processed quickly.
 ### DengAI: Forecasting Dengue Outbreaks
 - Tags: Machine Learning, Time Series, Tabular Data, Weather Data, Feature Engineering, Random Forest, scikit-learn
 - Category: Artificial Intelligence
-- Link: *(none, shows a report)*
+- Link: https://github.com/joshuaowm/dengue_ai
+- Link label: View on GitHub
 
 **Summary**
 
@@ -359,7 +365,8 @@ transform contributed most of the improvement, consistent with the underlying ep
 ### Distributed Computing: FRACTAL LiDAR Benchmark
 - Tags: Distributed Computing, LiDAR, AWS EMR, YARN, PySpark, MLlib
 - Category: Big Data & Programming, Artificial Intelligence
-- Link: *(none, shows a report)*
+- Link: https://github.com/joshuaowm/big-data-project
+- Link label: View on GitHub
 
 **Summary**
 
@@ -394,7 +401,7 @@ rather than globally.
 ---
 
 ### SAR Displacement Mapping at Mount Etna
-- Tags: InSAR, Sentinel-1, SNAP
+- Tags: InSAR, Sentinel-1, SNAP, SNAPHU
 - Category: Remote Sensing & GIS
 - Link: *(none, shows a report)*
 
@@ -405,34 +412,36 @@ November 2024 eruption of Mount Etna.
 
 **Context**
 
-Mount Etna is the most active volcano in Europe and erupted on 10 November 2024. Sentinel-1
-acquisitions bracketing the event allow the associated ground deformation to be recovered from
-the interferometric phase difference.
+A joint project with Elouann Lucas. Mount Etna, the most active volcano in Europe, erupted on 10
+November 2024. Two Sentinel-1 SLC acquisitions from before and after the eruption, found through
+the ASF Data Search tool, were used to measure the ground movement it caused.
 
 **Processing chain**
 
-A complete InSAR workflow in SNAP applied to two Sentinel-1 SLC acquisitions. TOPS split
-isolated the sub-swath and bursts covering the summit, precise orbit files corrected satellite
-geometry, and back geocoding handled co-registration before interferogram formation and
-deburst. An external DEM removed the topographic phase to leave the differential interferogram.
-Multilooking produced square pixels, Goldstein filtering reduced phase noise, and phase
-unwrapping resolved the interferogram into continuous values prior to displacement conversion
-and terrain correction.
+The InSAR workflow ran in SNAP. Both scenes were cut to the bursts covering the summit,
+corrected with precise orbits and co-registered, then combined into an interferogram. An
+external DEM removed the topographic phase, multilooking and Goldstein filtering cleaned the
+result, and SNAPHU unwrapped the phase before it was converted to displacement and terrain
+corrected.
+
+![Differential interferogram after Goldstein filtering](assets/img/reports/etna_interferogram.jpg)
 
 **Results**
 
-The displacement map shows uplift concentrated on the western flank, increasing towards the
-crater. This is consistent with the established mechanism in which a magma heated hydrothermal
-system pressurises and deforms the surrounding edifice. Radar coverage did not extend across
-the full massif, so the western signal warrants further investigation with additional
-acquisitions.
+The displacement map shows uplift on the western flank that grows towards the crater, reaching
+about 5 cm in the satellite line of sight. This fits the mechanism described by the USGS, where
+magma heats a hydrothermal system that pressurises and deforms the volcano. The scene did not
+cover the eastern half of the massif, so that side remains unmeasured.
+
+![Displacement map in metres over a Google Earth basemap](assets/img/reports/etna_displacement.jpg)
 
 ---
 
 ### Object Extraction from LiDAR Elevation Data
 - Tags: Image Processing, Mathematical Morphology, Max-Tree, Attribute Profiles, DSM, Python
 - Category: Big Data & Programming, Remote Sensing & GIS
-- Link: *(none, shows a report)*
+- Link: https://github.com/joshuaowm/lidar_stadium_extraction
+- Link label: View on GitHub
 
 **Summary**
 
@@ -541,6 +550,12 @@ second was physical damage from vessel accidents breaking reef structure outrigh
 chronic and spread across the whole area while the other is sudden and highly localised, so
 they call for very different management responses.
 
+**Photos**
+
+![Presenting the coral reef distribution around Kelapa Dua Island](assets/img/reports/seribu_1.jpg)
+![Measuring water quality from the boat](assets/img/reports/seribu_2.jpg)
+![With the national park team](assets/img/reports/seribu_3.jpg)
+
 > The findings here are written from your recollection, not from the report. I searched
 > Documents, Desktop, Downloads, OneDrive and this repo and could not find it. If you track it
 > down, check the two causes and add anything quantitative, since numbers would strengthen it.
@@ -577,6 +592,13 @@ Coral reef cover was recorded through scientific diving using the line intercept
 method, carried out across a range of water visibility conditions. The resulting measurements
 fed into the wider dataset the project was assembling.
 
+
+**Photos**
+
+![Planning the survey sites with printed maps](assets/img/reports/karimunjawa_2.jpg)
+![The scientific diving team](assets/img/reports/karimunjawa_1.jpg)
+![The research team in Karimunjawa](assets/img/reports/karimunjawa_3.jpg)
+
 ---
 
 ### Rolling Loud Festival Geo-Database
@@ -586,34 +608,51 @@ fed into the wider dataset the project was assembling.
 
 **Summary**
 
-A spatial database of a festival site built in PostGIS, supporting proximity and routing
-queries across stages, facilities and attendee data.
+A PostGIS database of the Rolling Loud California 2025 festival site at SoFi Stadium, answering
+location and schedule questions for festival visitors.
 
 **Context**
 
-The project is built on the official site map of Rolling Loud California 2025. A festival site
-is a useful case study because its entire layout is expressible as geometry and most
-operational questions about it reduce to spatial queries.
+The final project of a spatial database course, built around Rolling Loud California 2025 at
+SoFi Stadium. A festival works well as a case study because its whole layout can be stored as
+geometry, so most practical questions about it become spatial queries.
 
-**Implementation**
+**Data model**
 
-QGIS was used to digitise the site and PostgreSQL with pgAdmin 4 to host the database. Stages,
-facilities and attendees were stored as geometry features, making the layout queryable rather
-than purely cartographic.
+The model started as a UML diagram and became seven tables, for artists, the stage schedule,
+stages, zones, facilities, visitors and shops. Stages, zones, facilities, shops and the last
+known position of each visitor are stored as geometry, recreated from the official site map.
 
-**Capabilities**
+![UML diagram of the seven tables](assets/img/reports/rollingloud_uml.png)
+![The festival site recreated as geometry around SoFi Stadium](assets/img/reports/rollingloud_map.jpg)
 
-The database supports nearest neighbour queries for facilities such as toilets, shortest path
-routing between points on site, and proximity searches for food vendors. These are the
-questions that matter for crowd movement and site planning.
+**Queries**
+
+Three queries answer questions for sample visitors at different times and places. The first
+finds the zone closest to a visitor and lists every shop in it, the second reports whether a
+chosen artist's set has started or finished, or how many minutes remain, and the third finds the
+nearest toilet. The database can be restored in pgAdmin 4 from its backup file.
+
+---
+
+### Satellite Image Classification Model Comparison
+- Tags: Streamlit, PyTorch, Sentinel-2, Image Classification, Python
+- Category: Artificial Intelligence, Big Data & Programming
+- Link: https://github.com/python-amazing/python-final-project
+- Link label: View on GitHub
+
+**Summary**
+
+A team-built Streamlit app for comparing pretrained deep learning models on Sentinel-2 image
+classification and segmentation, with side-by-side results and GeoTIFF export.
 
 ---
 
 ### Tracker
 - Tags: Web App, Flask, Python, Leaflet.js, Pandas
 - Category: Big Data & Programming
-- Link: https://jom-tracker-62fd5cf79fab.herokuapp.com/
-- Link label: Open App
+- Link: https://github.com/joshuaowm/tracker_app
+- Link label: View on GitHub
 
 **Summary**
 

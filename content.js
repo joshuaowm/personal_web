@@ -132,7 +132,8 @@ const DATA = {
   //    • Neither:   the card just shows the summary.
   //
   //  report is a list of sections. Label them whatever suits the
-  //  project, add as many or as few as you like.
+  //  project, add as many or as few as you like. A section can also
+  //  show pictures under its text:  images: [{ src: "...", caption: "..." }]
   // ————————————————————————————————————————————————————————————————
   projects: [
 
@@ -203,13 +204,15 @@ const DATA = {
     { title:   "SAR Displacement Mapping at Mount Etna",
       summary: "An InSAR analysis using Sentinel-1 imagery to measure surface displacement associated with the November 2024 eruption of Mount Etna.",
       image:   "",
-      tags:    ["InSAR", "Sentinel-1", "SNAP"],
+      tags:    ["InSAR", "Sentinel-1", "SNAP", "SNAPHU"],
       field:   ["Remote Sensing & GIS"],
       link: "", linkLabel: "",
       report: [
-        { label: "Context", text: "Mount Etna is the most active volcano in Europe and erupted on 10 November 2024. Sentinel-1 acquisitions bracketing the event allow the associated ground deformation to be recovered from the interferometric phase difference." },
-        { label: "Processing chain", text: "A complete InSAR workflow in SNAP applied to two Sentinel-1 SLC acquisitions. TOPS split isolated the sub-swath and bursts covering the summit, precise orbit files corrected satellite geometry, and back geocoding handled co-registration before interferogram formation and deburst. An external DEM removed the topographic phase to leave the differential interferogram. Multilooking produced square pixels, Goldstein filtering reduced phase noise, and phase unwrapping resolved the interferogram into continuous values prior to displacement conversion and terrain correction." },
-        { label: "Results", text: "The displacement map shows uplift concentrated on the western flank, increasing towards the crater. This is consistent with the established mechanism in which a magma heated hydrothermal system pressurises and deforms the surrounding edifice. Radar coverage did not extend across the full massif, so the western signal warrants further investigation with additional acquisitions." },
+        { label: "Context", text: "A joint project with Elouann Lucas. Mount Etna, the most active volcano in Europe, erupted on 10 November 2024. Two Sentinel-1 SLC acquisitions from before and after the eruption, found through the ASF Data Search tool, were used to measure the ground movement it caused." },
+        { label: "Processing chain", text: "The InSAR workflow ran in SNAP. Both scenes were cut to the bursts covering the summit, corrected with precise orbits and co-registered, then combined into an interferogram. An external DEM removed the topographic phase, multilooking and Goldstein filtering cleaned the result, and SNAPHU unwrapped the phase before it was converted to displacement and terrain corrected.",
+          images: [{ src: "assets/img/reports/etna_interferogram.jpg", caption: "Differential interferogram after Goldstein filtering" }] },
+        { label: "Results", text: "The displacement map shows uplift on the western flank that grows towards the crater, reaching about 5 cm in the satellite line of sight. This fits the mechanism described by the USGS, where magma heats a hydrothermal system that pressurises and deforms the volcano. The scene did not cover the eastern half of the massif, so that side remains unmeasured.",
+          images: [{ src: "assets/img/reports/etna_displacement.jpg", caption: "Displacement map in metres over a Google Earth basemap" }] },
       ] },
 
     { title:   "Object Extraction from LiDAR Elevation Data",
@@ -253,6 +256,7 @@ const DATA = {
         { label: "Context", text: "A research internship with the Ministry of Environment and Forestry, attached to SPTN Region 2 of the Seribu Islands National Park. The study site was Kelapa Dua Island in the chain north of Jakarta, and the aim was to establish which factors were actually driving the deterioration of the reefs around it." },
         { label: "Fieldwork", text: "In situ observation of reef condition across the site, supported by drone surveys with the team to map the islands from above. The placement also included conservation activity, specifically mangrove restoration and a turtle nurturing programme." },
         { label: "Findings", text: "Two causes stood out. Water quality across the chain is degraded by pollution coming off the more heavily visited tourist islands, and that stress showed on the reefs as bleaching. The second was physical damage from vessel accidents breaking reef structure outright. One is chronic and spread across the whole area while the other is sudden and highly localised, so they call for very different management responses." },
+        { label: "Photos", images: [{ src: "assets/img/reports/seribu_1.jpg", caption: "Presenting the coral reef distribution around Kelapa Dua Island" }, { src: "assets/img/reports/seribu_2.jpg", caption: "Measuring water quality from the boat" }, { src: "assets/img/reports/seribu_3.jpg", caption: "With the national park team" }] },
       ] },
 
     { title:   "E-Asian Research Collaboration in Karimunjawa and Panjang Islands",
@@ -265,18 +269,20 @@ const DATA = {
         { label: "Context", text: "A collaboration between Japan, the Philippines and Indonesia, funded by the Ministry of Education and Culture of the Republic of Indonesia and running through November and December 2022. The aim was to strengthen the climate change resilience of social ecological systems in the Coral Triangle and the surrounding region by assembling marine social ecological data across the three countries." },
         { label: "Survey planning", text: "Working as a research assistant, I produced a thematic map in ArcGIS to determine where coral reef data should be collected, selecting sites across Karimunjawa and Panjang Islands on the basis of existing environmental conditions." },
         { label: "Data collection", text: "Coral reef cover was recorded through scientific diving using the line intercept transect method, carried out across a range of water visibility conditions. The resulting measurements fed into the wider dataset the project was assembling." },
+        { label: "Photos", images: [{ src: "assets/img/reports/karimunjawa_2.jpg", caption: "Planning the survey sites with printed maps" }, { src: "assets/img/reports/karimunjawa_1.jpg", caption: "The scientific diving team" }, { src: "assets/img/reports/karimunjawa_3.jpg", caption: "The research team in Karimunjawa" }] },
       ] },
 
     { title:   "Rolling Loud Festival Geo-Database",
-      summary: "A spatial database of a festival site built in PostGIS, supporting proximity and routing queries across stages, facilities and attendee data.",
+      summary: "A PostGIS database of the Rolling Loud California 2025 festival site at SoFi Stadium, answering location and schedule questions for festival visitors.",
       image:   "",
       tags:    ["Spatial Queries", "PostGIS", "PostgreSQL", "SQL", "QGIS"],
       field:   ["Big Data & Programming"],
       link: "", linkLabel: "",
       report: [
-        { label: "Context", text: "The project is built on the official site map of Rolling Loud California 2025. A festival site is a useful case study because its entire layout is expressible as geometry and most operational questions about it reduce to spatial queries." },
-        { label: "Implementation", text: "QGIS was used to digitise the site and PostgreSQL with pgAdmin 4 to host the database. Stages, facilities and attendees were stored as geometry features, making the layout queryable rather than purely cartographic." },
-        { label: "Capabilities", text: "The database supports nearest neighbour queries for facilities such as toilets, shortest path routing between points on site, and proximity searches for food vendors. These are the questions that matter for crowd movement and site planning." },
+        { label: "Context", text: "The final project of a spatial database course, built around Rolling Loud California 2025 at SoFi Stadium. A festival works well as a case study because its whole layout can be stored as geometry, so most practical questions about it become spatial queries." },
+        { label: "Data model", text: "The model started as a UML diagram and became seven tables, for artists, the stage schedule, stages, zones, facilities, visitors and shops. Stages, zones, facilities, shops and the last known position of each visitor are stored as geometry, recreated from the official site map.",
+          images: [{ src: "assets/img/reports/rollingloud_uml.png", caption: "UML diagram of the seven tables" }, { src: "assets/img/reports/rollingloud_map.jpg", caption: "The festival site recreated as geometry around SoFi Stadium" }] },
+        { label: "Queries", text: "Three queries answer questions for sample visitors at different times and places. The first finds the zone closest to a visitor and lists every shop in it, the second reports whether a chosen artist's set has started or finished, or how many minutes remain, and the third finds the nearest toilet. The database can be restored in pgAdmin 4 from its backup file." },
       ] },
 
     { title:   "Satellite Image Classification Model Comparison",
