@@ -2,8 +2,7 @@
    ⬇  YOUR CONTENT  ⬇
 
    Easier to edit in  content.md  next to this file. Change things
-   there, then ask Claude to update the site and this file gets
-   rewritten to match.
+   there, then regenerate this file from it.
 
    If you edit here directly, two rules:
      1. Keep the comma  ,  after each  }  block.
@@ -169,7 +168,7 @@ const DATA = {
       image:   "",
       tags:    ["Computer Vision", "Object Detection", "Satellite Imagery", "YOLOv8", "Faster R-CNN", "PyTorch"],
       field:   ["Artificial Intelligence", "Remote Sensing & GIS"],
-      link: "", linkLabel: "",
+      link: "https://github.com/joshuaowm/aircraft_detection", linkLabel: "View on GitHub",
       report: [
         { label: "Objective", text: "Single-stage detectors are generally faster, while two-stage detectors are often more accurate. The goal was to measure this difference on overhead imagery and understand when each type of detector starts to lose performance." },
         { label: "Experimental setup", text: "YOLOv8 Nano was used as the single-stage detector. It predicts bounding boxes and class scores in a single pass. Faster R-CNN with a ResNet-50 and FPN backbone was used as the two-stage detector. It first generates region proposals and then classifies them.\n\nThe original polygon annotations were converted into axis-aligned bounding boxes. The 103 images were split chronologically into 63 training, 20 validation and 20 test scenes. This helped prevent data leakage, where similar scenes could appear in both training and test sets.\n\nBoth models were trained for 10 epochs using the same data and conditions." },
