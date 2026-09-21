@@ -142,7 +142,7 @@ const DATA = {
       image:   "",
       tags:    ["Computer Vision", "Instance Segmentation", "Benchmarking", "Dataset Management", "SAM"],
       field:   ["Artificial Intelligence", "Remote Sensing & GIS"],
-      link: "", linkLabel: "",
+      link: "https://github.com/joshuaowm/arms-benchmark-thesis", linkLabel: "View on GitHub",
       report: [
         { label: "Background", text: "Autonomous Reef Monitoring Structures (ARMS) are standardised settlement plates deployed on the seabed, later recovered and photographed. The resulting images hold a detailed record of coastal biodiversity, but quantitative analysis requires every organism to be outlined individually, which does not scale to the volume of plates a monitoring campaign produces. Reducing that annotation cost was the problem throughout both phases of the work." },
         { label: "Starting without labels", text: "The first phase, during my internship on the AXOLOTL project, tested how far the analysis could go with no annotation at all. The workflow was built on the STEGO framework, cropping plate images into a working dataset, precomputing a KNN step, training the segmentation from there and producing segmentation plots for visual inspection.\n\nThe conclusion was that the unsupervised results were not good enough to build the rest of the analysis on." },
@@ -156,7 +156,7 @@ const DATA = {
       image:   "",
       tags:    ["HPC", "AWS EMR", "Apache Spark", "TensorFlow", "Petastorm", "Parquet"],
       field:   ["Artificial Intelligence", "Big Data & Programming", "Remote Sensing & GIS"],
-      link: "", linkLabel: "",
+      link: "https://github.com/joshuaowm/TensorFlowPyspark-for-BigEarthNet-Datasets", linkLabel: "View on GitHub",
       report: [
         { label: "Dataset", text: "BigEarthNet v2.0 pairs 549,488 Sentinel-1 radar patches with Sentinel-2 optical patches across ten European countries, labelled from the CORINE 2018 land cover database." },
         { label: "The scaling constraint", text: "At this scale, the main limitation was data throughput, not the model itself. The GPUs could sit idle if data was not delivered fast enough. Because of this, most of the engineering work focused on making the data ingestion and streaming pipeline faster and more reliable." },
@@ -181,7 +181,7 @@ const DATA = {
       image:   "",
       tags:    ["Machine Learning", "Time Series", "Tabular Data", "Weather Data", "Feature Engineering", "Random Forest", "scikit-learn"],
       field:   ["Artificial Intelligence"],
-      link: "", linkLabel: "",
+      link: "https://github.com/joshuaowm/dengue_ai", linkLabel: "View on GitHub",
       report: [
         { label: "The competition", text: "DengAI: Predicting Disease Spread is an open machine learning competition hosted by DrivenData. The task is to forecast weekly dengue fever cases in San Juan, Puerto Rico, from approximately 18 years of climate records covering vegetation index, rainfall and temperature." },
         { label: "Modelling challenge", text: "Transmission depends on temperature, humidity and rainfall through the mosquito population, but the response is lagged rather than immediate. The target is also strongly right-skewed, with most weeks quiet and rare outbreak weeks exceeding 400 cases. A model that accounts for neither characteristic underfits." },
@@ -194,7 +194,7 @@ const DATA = {
       image:   "",
       tags:    ["Distributed Computing", "LiDAR", "AWS EMR", "YARN", "PySpark", "MLlib"],
       field:   ["Big Data & Programming", "Artificial Intelligence"],
-      link: "", linkLabel: "",
+      link: "https://github.com/joshuaowm/big-data-project", linkLabel: "View on GitHub",
       report: [
         { label: "Dataset", text: "FRACTAL contains 100,000 airborne LiDAR point clouds covering 250 km² of French landscapes, around 300 GB in total. The task is per-point classification into soil, vegetation, building and water." },
         { label: "Pipeline", text: "The pipeline used PySpark MLlib with Parquet on S3. Height normalisation and spectral features such as NDVI and Excess Green were implemented in Spark SQL, followed by VectorAssembler, StandardScaler and Random Forest.\n\nExperiments ran on an AWS EMR cluster with eight r6i.2xlarge nodes, testing 8 to 32 executors across 1, 5 and 10 percent data fractions. Each pipeline stage was timed separately." },
@@ -218,7 +218,7 @@ const DATA = {
       image:   "",
       tags:    ["Image Processing", "Mathematical Morphology", "Max-Tree", "Attribute Profiles", "DSM", "Python"],
       field:   ["Big Data & Programming", "Remote Sensing & GIS"],
-      link: "", linkLabel: "",
+      link: "https://github.com/joshuaowm/lidar_stadium_extraction", linkLabel: "View on GitHub",
       report: [
         { label: "Rationale", text: "Detection of large structures does not necessarily require deep learning. Mathematical morphology operates without labels, training or GPU resources and remains fully interpretable, so the question was how far that approach extends on elevation data." },
         { label: "Method", text: "A max-tree representation encodes the surface model as a hierarchy of nested connected components. Filtering that hierarchy on attributes describing a stadium, namely large footprint, elevation above ground, compactness and approximate circularity, isolates the target structures. Interactive widgets were used to sweep each threshold and observe which nodes persisted, which also served to characterise the behaviour of each attribute." },
@@ -280,12 +280,19 @@ const DATA = {
         { label: "Capabilities", text: "The database supports nearest neighbour queries for facilities such as toilets, shortest path routing between points on site, and proximity searches for food vendors. These are the questions that matter for crowd movement and site planning." },
       ] },
 
+    { title:   "Satellite Image Classification Model Comparison",
+      summary: "A team-built Streamlit app for comparing pretrained deep learning models on Sentinel-2 image classification and segmentation, with side-by-side results and GeoTIFF export.",
+      image:   "",
+      tags:    ["Streamlit", "PyTorch", "Sentinel-2", "Image Classification", "Python"],
+      field:   ["Artificial Intelligence", "Big Data & Programming"],
+      link: "https://github.com/python-amazing/python-final-project", linkLabel: "View on GitHub" },
+
     { title:   "Tracker",
       summary: "A Flask application deployed on Heroku that renders geographic data from CSV files as interactive polylines and polygons.",
       image:   "",
       tags:    ["Web App", "Flask", "Python", "Leaflet.js", "Pandas"],
       field:   ["Big Data & Programming"],
-      link: "https://jom-tracker-62fd5cf79fab.herokuapp.com/", linkLabel: "Open App" },
+      link: "https://github.com/joshuaowm/tracker_app", linkLabel: "View on GitHub" },
 
   ],
 
