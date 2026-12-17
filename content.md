@@ -1,24 +1,3 @@
-# Site content
-
-This file is the editable version of everything on your site.
-
-**How to use it:** change anything here, add a project, cut a section, reword a line.
-You can also leave comments after a heading like `## Projects -> make these shorter`.
-Then tell me *"update the site from content.md"* and I'll rewrite `content.js` to match
-and clear the comments once they're done.
-
-**To take something off the site:** delete it here.
-
-**Leave the headings and the label lines alone**, things like `- Tags:`, `- Category:`,
-`- Link:`, `- Period:` and `- Logo:`. That's how I find each piece. The words after them
-are yours.
-
-**Writing style on this page:** no em dash, en dash, semicolon or colon in the sentences.
-Hyphens stay inside real names like Sentinel-1, U-Net and HQ-SAM. Separators are commas.
-Professional and technical, written plainly, never robotic.
-
----
-
 ## Profile
 
 - Name: Joshua Owen Mangotang

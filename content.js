@@ -18,15 +18,15 @@ const DATA = {
   nameLine1: "Joshua Owen",
   nameLine2: "Mangotang",
   role:      "AI4EO & Marine Scientist",
-  intro:     "I started out as a marine science graduate and now I teach computers how to look at the ocean. I am finishing a joint master's in the EMJM Copernicus Digital Earth programme on an Erasmus+ scholarship, working on the application of deep learning and computer vision for Earth observation.",
+  intro:     "I started out as a marine science graduate and now I teach computers how to look at the ocean. I am a recent graduate of a joint master's in the EMJM Copernicus Digital Earth programme on an Erasmus+ scholarship, working on the application of deep learning and computer vision for Earth observation.",
 
   // ————————————————————————————————————————————————————————————————
   //  2 · PHOTO & LOCATION
   // ————————————————————————————————————————————————————————————————
   photo:       "assets/img/Me.jpg",
-  location:    "Vannes, France",
-  locationUrl: "https://en.wikipedia.org/wiki/Vannes",
-  email:       "mangotang.e2406747@etud.univ-ubs.fr",
+  location:    "Bekasi, Indonesia",
+  locationUrl: "https://en.wikipedia.org/wiki/Bekasi",
+  email:       "joshuaowen1500@gmail.com",
 
   // ————————————————————————————————————————————————————————————————
   //  3 · SCHOLARSHIP BADGE
