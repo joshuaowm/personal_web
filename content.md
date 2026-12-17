@@ -25,15 +25,15 @@ Professional and technical, written plainly, never robotic.
 - Hero line 1: Joshua Owen
 - Hero line 2: Mangotang
 - Role: AI4EO & Marine Scientist
-- Email: mangotang.e2406747@etud.univ-ubs.fr
-- Location: Vannes, France
-- Location link: https://en.wikipedia.org/wiki/Vannes
+- Email: joshuaowen1500@gmail.com
+- Location: Bekasi, Indonesia
+- Location link: https://en.wikipedia.org/wiki/Bekasi
 - Photo: assets/img/Me.jpg
 
 **Intro**
 
 I started out as a marine science graduate and now I teach computers how to look at the ocean.
-I am finishing a joint master's in the EMJM Copernicus Digital Earth programme on an Erasmus+
+I am a recent graduate of a joint master's in the EMJM Copernicus Digital Earth programme on an Erasmus+
 scholarship, working on the application of deep learning and computer vision for Earth
 observation.
 
