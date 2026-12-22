@@ -228,9 +228,9 @@ const DATA = {
       ] },
 
     { title:   "Nusantara Earth Engine App",
-      summary: "A Google Earth Engine application for exploring coastal change across the Indonesian archipelago using harmonised Sentinel-2 imagery.",
+      summary: "An interactive Google Earth Engine application for exploring vegetation change across Indonesia's developing new capital, Nusantara (IKN), using harmonized Sentinel-2 imagery and interactive widgets.",
       image:   "",
-      tags:    ["Coastal Change", "Sentinel-2", "Google Earth Engine", "JavaScript"],
+      tags:    ["Sentinel-2", "Google Earth Engine"],
       field:   ["Remote Sensing & GIS"],
       link: "https://code.earthengine.google.com/405e8354e85c12c05b2ab683c9450e21", linkLabel: "Open in Earth Engine" },
 
